@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import dotenv from 'dotenv'
 dotenv.config()
-import type { VercelRequest, VercelResponse } from '@vercel/node'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Connection, PublicKey, Keypair, clusterApiUrl, VersionedTransaction, TransactionMessage } from '@solana/web3.js'
 import {
   getAssociatedTokenAddress,
@@ -11,6 +11,15 @@ import {
 } from '@solana/spl-token'
 import bs58 from 'bs58'
 import nacl from 'tweetnacl'
+
+// Minimal subset of the Vercel Node.js runtime request/response helpers used by this
+// function (same shape as VercelRequest/VercelResponse from @vercel/node).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type VercelRequest = IncomingMessage & { body?: any }
+type VercelResponse = ServerResponse & {
+  status(statusCode: number): VercelResponse
+  json(jsonBody: unknown): VercelResponse
+}
 
 // Helper to get env variables with defaults
 function getEnv(name: string, required = false, def?: string): string {
