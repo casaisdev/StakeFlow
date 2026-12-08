@@ -22,6 +22,7 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "toml": "^5.0.1"
+    "toml": "^5.0.1",
+    "serialize-javascript": "^7.1.5"
   }
 }
